@@ -6,17 +6,27 @@ permalink: /til/
 
 Today I Learned!
 
-[ansible](#ansible), [aws](#aws), [bash](#bash), [docker](#docker), [elastic search](#elastic), [frontend](#frontend), [homebrew](#homebrew), [intellij](#intellij), [java](#java), [jenkins](/2024/12/23/Jenkins.html), [linux](#linux), [macos](#macos), [mongodb](#mongodb), [network](#network), [ngrok](#ngrok), [nodejs](#nodejs), [openssl](#openssl), [postfix](#postfix), [python](#python), [resilience](#resilience), [security](#security), [ssh](#ssh), [strace](#strace), [subversion](#subversion), [tailwindcss](#tailwindcss), [terraform](#terraform), [yum](#yum)
+[ansible](#ansible), [aws](#aws), [bash](#bash), [docker](#docker),
+[elastic search](#elastic), [frontend](#frontend), [git](#git),
+[homebrew](#homebrew), [intellij](#intellij), [java](#java),
+[jenkins](/2024/12/23/Jenkins.html), [linux](#linux), [macos](#macos),
+[mongodb](#mongodb), [network](#network), [ngrok](#ngrok), [nodejs](#nodejs),
+[openssl](#openssl), [postfix](#postfix), [python](#python),
+[resilience](#resilience), [security](#security), [ssh](#ssh),
+[strace](#strace), [subversion](#subversion), [tailwindcss](#tailwindcss),
+[terraform](#terraform), [yum](#yum)
 
 # Services I have helped run in the past
 
-* [Sending email](/2021/09/30/sending-email.html)
-  * Email is delightful :)
+- [Sending email](/2021/09/30/sending-email.html)
+    - Email is delightful :)
 
 # Ansible
 
-* `ansible-playbook -i "localhost" playbook-nagios.yml --list-tasks`: Lists plays that will be run by ansible
-* `ansible hostgroup -i inv -m shell -a "command"`: Execute task <command> across all hosts in group hostgroup in inventory inv
+- `ansible-playbook -i "localhost" playbook-nagios.yml --list-tasks`: Lists
+  plays that will be run by ansible
+- `ansible hostgroup -i inv -m shell -a "command"`: Execute task <command>
+  across all hosts in group hostgroup in inventory inv
 
 ```bash
 # Don't make any changes but print a diff of what would have changed
@@ -26,26 +36,30 @@ ansible-playbook -i inv pb.yml --check --diff
 
 # AWS
 
-* `aws sts get-caller-identity`: Gets the apiuser for my current apikey
+- `aws sts get-caller-identity`: Gets the apiuser for my current apikey
 
 # Bash
 
 **Beautiful bash**
 
-* [gradlew](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/gradlew)
-* [locust run-redistributed-headless.sh](https://github.com/locustio/locust/blob/master/scripts/run-disributed-headless.sh) This one has a nice capture of process ids in an array with looping
-* [Github checks ssh key encryption algorithm in use](https://github.com/github/ssh-key-algo/blob/main/ssh-key-algo)
-* [Zed script directory](https://github.com/zed-industries/zed/tree/main/script)
-* [Pleroma web site build script](/2024/3/13/beautiful-bash.html)
+- [gradlew](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/gradlew)
+- [locust run-redistributed-headless.sh](https://github.com/locustio/locust/blob/master/scripts/run-disributed-headless.sh)
+  This one has a nice capture of process ids in an array with looping
+- [Github checks ssh key encryption algorithm in use](https://github.com/github/ssh-key-algo/blob/main/ssh-key-algo)
+- [Zed script directory](https://github.com/zed-industries/zed/tree/main/script)
+- [Pleroma web site build script](/2024/3/13/beautiful-bash.html)
 
 **More links**
 
-* [Documented bash ‘set’ shell modifiers](https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html) (eg What does set -e mean?)
-* [Best practices for writing bash](https://kvz.io/blog/bash-best-practices.html)
-* [Anybody can write good bash](https://blog.yossarian.net/2020/01/23/Anybody-can-write-good-bash-with-a-little-effort)
-* [Google's style guide](https://google.github.io/styleguide/shellguide.html): Lots of great tips / things to think about here
-* [Difference between \[ and \[\[](https://www.baeldung.com/linux/bash-single-vs-double-brackets): Always have to look this up
-* [Shell check for static analysis of scripts looking for common mistakes](https://www.shellcheck.net/)
+- [Documented bash ‘set’ shell modifiers](https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html)
+  (eg What does set -e mean?)
+- [Best practices for writing bash](https://kvz.io/blog/bash-best-practices.html)
+- [Anybody can write good bash](https://blog.yossarian.net/2020/01/23/Anybody-can-write-good-bash-with-a-little-effort)
+- [Google's style guide](https://google.github.io/styleguide/shellguide.html):
+  Lots of great tips / things to think about here
+- [Difference between \[ and \[\[](https://www.baeldung.com/linux/bash-single-vs-double-brackets):
+  Always have to look this up
+- [Shell check for static analysis of scripts looking for common mistakes](https://www.shellcheck.net/)
 
 ```shell
 
@@ -289,14 +303,18 @@ exit $BACKUP_STATUS
 # Docker
 
 > The difference between entrypoint and cmd
-> 
-> The ENTRYPOINT specifies a command that will always be executed when the container starts.
-> 
+>
+> The ENTRYPOINT specifies a command that will always be executed when the
+> container starts.
+>
 > The CMD specifies arguments that will be fed to the ENTRYPOINT.
-> 
-> If you want to make an image dedicated to a specific command you will use ENTRYPOINT ["/path/dedicated_command"]
-> 
-> Otherwise, if you want to make an image for general purpose, you can leave ENTRYPOINT unspecified and use CMD ["/path/dedicated_command"] as you will be able to override the setting by supplying arguments to docker run.
+>
+> If you want to make an image dedicated to a specific command you will use
+> ENTRYPOINT ["/path/dedicated_command"]
+>
+> Otherwise, if you want to make an image for general purpose, you can leave
+> ENTRYPOINT unspecified and use CMD ["/path/dedicated_command"] as you will be
+> able to override the setting by supplying arguments to docker run.
 
 [Source](https://stackoverflow.com/a/34245657)
 
@@ -306,32 +324,52 @@ exit $BACKUP_STATUS
 
 Management urls in elastic that give cluster status, and index info
 
-* _cat/nodes return info about cluster nodes (jvm use, cpu, leader / follower + several other things) [elastic docs](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-nodes.html)
-* _cat/master return info about this cluster's leader node
-* _cat/indices return info about an index (number of primary+replica shards, disk use, health)
-* _cat/shards return shard stats (primary or replica, disk use, node)
-* _cat/allocation?v return shards to data nodes (disk use)
+- \_cat/nodes return info about cluster nodes (jvm use, cpu, leader / follower +
+  several other things)
+  [elastic docs](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-nodes.html)
+- \_cat/master return info about this cluster's leader node
+- \_cat/indices return info about an index (number of primary+replica shards,
+  disk use, health)
+- \_cat/shards return shard stats (primary or replica, disk use, node)
+- \_cat/allocation?v return shards to data nodes (disk use)
 
 ?v prints columns with output and tries to line up data
 
 ## Notes
 
-* Can add replicas easily but merging shards is hard
-* Dedicated leader nodes means less data copying during failover in aws
-* Production clusters should have an odd number of nodes (3 or 5 are common for small clusters. the latter tolerates 2 node failures while continuing to be operable)
-* Without dedicated leader nodes, a cluster can become very busy after a failure copying data (high network, cpu are observed)
-  * Cluster nodes should be "big enough" to handle this extra load
-* Running elastic with a high availability requirement in production is expensive $$$
-* 20% storage is reserved for elastic overhead by aws opensearch
-* Aws opensearch says cluster with standby has 99.99% avail and doesn't copy shards as aggressively (or at all?) during a failure
-  * This config automatically added dedicated leader nodes x3
-  * A cluster without standby has 99.9% avail
+- Can add replicas easily but merging shards is hard
+- Dedicated leader nodes means less data copying during failover in aws
+- Production clusters should have an odd number of nodes (3 or 5 are common for
+  small clusters. the latter tolerates 2 node failures while continuing to be
+  operable)
+- Without dedicated leader nodes, a cluster can become very busy after a failure
+  copying data (high network, cpu are observed)
+    - Cluster nodes should be "big enough" to handle this extra load
+- Running elastic with a high availability requirement in production is
+  expensive $$$
+- 20% storage is reserved for elastic overhead by aws opensearch
+- Aws opensearch says cluster with standby has 99.99% avail and doesn't copy
+  shards as aggressively (or at all?) during a failure
+    - This config automatically added dedicated leader nodes x3
+    - A cluster without standby has 99.9% avail
 
 # Frontend
 
-* [html5boilerplate](https://html5boilerplate.com/) a reasonable starting point for frontend projects. Pretty much everything you could ever be worried about is here 🙂 [This is similar but much simpler](https://www.matuzo.at/blog/html-boilerplate/)
-* [Vue instance lifecycle events](https://vuejs.org/v2/guide/instance.html#Lifecycle-Diagram)
-* [Setting up Vue computed properties for unit tests with vue-test-utils](https://stackoverflow.com/questions/50437699/setting-up-vue-computed-properties-for-unit-tests-with-vue-test-utils) In the past, I have had to override a computed value to create specific test context
+- [html5boilerplate](https://html5boilerplate.com/) a reasonable starting point
+  for frontend projects. Pretty much everything you could ever be worried about
+  is here 🙂
+  [This is similar but much simpler](https://www.matuzo.at/blog/html-boilerplate/)
+- [Vue instance lifecycle events](https://vuejs.org/v2/guide/instance.html#Lifecycle-Diagram)
+- [Setting up Vue computed properties for unit tests with vue-test-utils](https://stackoverflow.com/questions/50437699/setting-up-vue-computed-properties-for-unit-tests-with-vue-test-utils)
+  In the past, I have had to override a computed value to create specific test
+  context
+
+# Git
+
+```shell
+# Delete branches pruned from remote origin
+git fetch --prune
+```
 
 # Homebrew
 
@@ -350,17 +388,22 @@ brew services stop [service]
 
 ## Shortcuts
 
-* Cmd+Shift+V Choose from previous n clipboards values and paste
-* Ctrl+g Multi select the word under the cursor (need to press multiple times)
-* Alt+Cmd+[ jumps to matching opening brace
-* Alt+Cmd+] jumps to matching closing brace
+- Cmd+Shift+V Choose from previous n clipboards values and paste
+- Ctrl+g Multi select the word under the cursor (need to press multiple times)
+- Alt+Cmd+[ jumps to matching opening brace
+- Alt+Cmd+] jumps to matching closing brace
 
 # Java
 
-* [Java links that are my favourites](/2022/10/23/java.html)
-* [Db migrations in java](https://flywaydb.org/): Incredibly Spring data doesn’t have a story for db migrations out of the box (It seems to have everything else!)
-* [Elasticsearch's guidance for setting java's heap size](https://www.elastic.co/guide/en/elasticsearch/reference/current/advanced-configuration.html#set-jvm-heap-size): 50% of main memory available in a system is a recommendation I've read in a couple of places now
-* Get version of the jvm that ran tomcat by looking at catalina.out for log lines: ['JVM Version', 'JVM Vendor']
+- [Java links that are my favourites](/2022/10/23/java.html)
+- [Db migrations in java](https://flywaydb.org/): Incredibly Spring data doesn’t
+  have a story for db migrations out of the box (It seems to have everything
+  else!)
+- [Elasticsearch's guidance for setting java's heap size](https://www.elastic.co/guide/en/elasticsearch/reference/current/advanced-configuration.html#set-jvm-heap-size):
+  50% of main memory available in a system is a recommendation I've read in a
+  couple of places now
+- Get version of the jvm that ran tomcat by looking at catalina.out for log
+  lines: ['JVM Version', 'JVM Vendor']
 
 ```bash
 # Show information about jvm vendor
@@ -380,7 +423,8 @@ java -XshowSettings:properties -version
 java -cp /path/to/tomcat/lib/catalina.jar org.apache.catalina.util.ServerInfo
 ```
 
-A full garbage collection is triggered when a copy from newgen to oldgen fails because there isn't enough available memory.
+A full garbage collection is triggered when a copy from newgen to oldgen fails
+because there isn't enough available memory.
 
 # Set default java on macos
 
@@ -428,7 +472,8 @@ sudo jstack -F <pid>
 ```
 
 Links
-* [netflix: java flame graphs](https://netflixtechblog.com/java-in-flames-e763b3d32166)
+
+- [netflix: java flame graphs](https://netflixtechblog.com/java-in-flames-e763b3d32166)
 
 **Memory**
 
@@ -462,7 +507,9 @@ sudo jstat -gcutil <pid> 250 7
 
 **JConsole**
 
-A program that ships with the jdk that lets you introspect a running java process. (You can see exposed jmx beans, heap memory, threads, and a few other things) I usually use it to look at jmx beans
+A program that ships with the jdk that lets you introspect a running java
+process. (You can see exposed jmx beans, heap memory, threads, and a few other
+things) I usually use it to look at jmx beans
 
 ```shell
 # Figure out the pid of your java process doing something like this or pidof ...
@@ -490,11 +537,14 @@ mvn dependency:tree -Dincludes=org.yaml
 
 **Links**
 
-* [How root / intermediate certs work, and how they’re protected](https://security.stackexchange.com/questions/119460/do-i-put-my-subordinate-intermediate-or-root-ca-certificate-in-my-truststore)
-* [A list of tutorials from Baeldung.com. This is a really good resource!](https://www.baeldung.com/java-tutorial)
-* [Testing in Java](https://phauer.com/2019/modern-best-practices-testing-java/)
-* [Java logging](https://www.loggly.com/ultimate-guide/java-logging-basics/): sl4j, apache commons logging, log4j, java.util.logging … All the logs! Nice overview of logging in java with increasing degrees of complexity depending on need
-* [Analyzing maven dependency tree](https://maven.apache.org/plugins/maven-dependency-plugin/examples/filtering-the-dependency-tree.html)
+- [How root / intermediate certs work, and how they’re protected](https://security.stackexchange.com/questions/119460/do-i-put-my-subordinate-intermediate-or-root-ca-certificate-in-my-truststore)
+- [A list of tutorials from Baeldung.com. This is a really good resource!](https://www.baeldung.com/java-tutorial)
+- [Testing in Java](https://phauer.com/2019/modern-best-practices-testing-java/)
+- [Java logging](https://www.loggly.com/ultimate-guide/java-logging-basics/):
+  sl4j, apache commons logging, log4j, java.util.logging … All the logs! Nice
+  overview of logging in java with increasing degrees of complexity depending on
+  need
+- [Analyzing maven dependency tree](https://maven.apache.org/plugins/maven-dependency-plugin/examples/filtering-the-dependency-tree.html)
 
 # Openssl
 
@@ -556,26 +606,49 @@ openssl req -text -noout -verify -in server.csr
 
 # Linux
 
-* `zip -er a.zip a/`: Creates an encrypted zipfile of contents with folders from a/
-* `dd if=/dev/zero of=a.txt bs=1024 count=10240`: Create a 10m “empty” file for testing (10k chunks, at 1024 bytes per chunk)
-* `pstree -s tomcat`: Show processes containing tomcat in their commandline (brew install pstree)
-* `split -l 50 filename`: Splits file into 50 line chunks names xaa, xab, xac, ...
-* `mkfs.xfs /dev/sdc`: Make an xfs filesystem
-* After initializing a volume with a filesystem, get its UUID by running `sudo blkid` and update /etc/fstab. Don't use the device file in fstab. (eg /dev/nvme1n1) Device name to volume mapping can change between restarts depending on which volume comes up first when multiple volumes are attached to a server.
-* Background long running tasks started in a login shell
-  * Run `bg` then `disown -h` to tell your shell not to send the terminate signal to processes started under it. (Ignore SIGHUP?) Suspend the program first with ctrl-z.
-  * Run `nohup <cmd>` to launch a command not bound to the lifetime of the current shell.
-* Disk utilization per process with pidstat `pidstat -dl 20` batches and reports disk use (r/w) every 20s [source](https://serverfault.com/questions/169676/how-to-check-disk-i-o-utilization-per-process)
-* [Filesystem Hierarchy Standard](https://www.pathname.com/fhs/pub/fhs-2.3.html): Where to put things in the linux file system
-* `nc -l 8080 -k` starts a tiny echo server that prints incoming client messages
+- `zip -er a.zip a/`: Creates an encrypted zipfile of contents with folders from
+  a/
+- `dd if=/dev/zero of=a.txt bs=1024 count=10240`: Create a 10m “empty” file for
+  testing (10k chunks, at 1024 bytes per chunk)
+- `pstree -s tomcat`: Show processes containing tomcat in their commandline
+  (brew install pstree)
+- `split -l 50 filename`: Splits file into 50 line chunks names xaa, xab, xac,
+  ...
+- `mkfs.xfs /dev/sdc`: Make an xfs filesystem
+- After initializing a volume with a filesystem, get its UUID by running
+  `sudo blkid` and update /etc/fstab. Don't use the device file in fstab. (eg
+  /dev/nvme1n1) Device name to volume mapping can change between restarts
+  depending on which volume comes up first when multiple volumes are attached to
+  a server.
+- Background long running tasks started in a login shell
+    - Run `bg` then `disown -h` to tell your shell not to send the terminate
+      signal to processes started under it. (Ignore SIGHUP?) Suspend the program
+      first with ctrl-z.
+    - Run `nohup <cmd>` to launch a command not bound to the lifetime of the
+      current shell.
+- Disk utilization per process with pidstat `pidstat -dl 20` batches and reports
+  disk use (r/w) every 20s
+  [source](https://serverfault.com/questions/169676/how-to-check-disk-i-o-utilization-per-process)
+- [Filesystem Hierarchy Standard](https://www.pathname.com/fhs/pub/fhs-2.3.html):
+  Where to put things in the linux file system
+- `nc -l 8080 -k` starts a tiny echo server that prints incoming client messages
 
 ## Systemd
 
-Systemd stops mongodb by sending a sigterm signal. Sigterm is like asking a process to terminate itself gracefully. It’s the default when you do a kill <pid> or systemctl stop <svc>. Systemd waits 90s and then sends a stronger kill signal. (kill -9, sigkill) Kill -9 is not ideal. It’s like a hard stop.
+Systemd stops mongodb by sending a sigterm signal. Sigterm is like asking a
+process to terminate itself gracefully. It’s the default when you do a kill
+<pid> or systemctl stop <svc>. Systemd waits 90s and then sends a stronger kill
+signal. (kill -9, sigkill) Kill -9 is not ideal. It’s like a hard stop.
 
-SIGTERM is the “normal” kill signal. The application will be given time to shut down cleanly (save its state, free resources such as temporary files, etc.), and an application that is programmed to not immediately terminate upon a SIGTERM signal may take a moment to be terminated.
+SIGTERM is the “normal” kill signal. The application will be given time to shut
+down cleanly (save its state, free resources such as temporary files, etc.), and
+an application that is programmed to not immediately terminate upon a SIGTERM
+signal may take a moment to be terminated.
 
-SIGKILL (also known as Unix signal 9)—kills the process abruptly, producing a fatal error. It is always effective at terminating the process, but can have unintended consequences. SIGTERM (also known as Unix signal 15)—tries to kill the process, but can be blocked or handled in various ways.
+SIGKILL (also known as Unix signal 9)—kills the process abruptly, producing a
+fatal error. It is always effective at terminating the process, but can have
+unintended consequences. SIGTERM (also known as Unix signal 15)—tries to kill
+the process, but can be blocked or handled in various ways.
 
 https://stackoverflow.com/questions/42978358/how-does-the-systemd-stop-command-actually-work
 
@@ -583,14 +656,18 @@ Always want to be doing sigterm.
 
 ## Links
 
-* [Tcpdump](https://danielmiessler.com/study/tcpdump/): A great guide to using tcpdump to investigate network traffic in a vm running a relatively modern version of linux.
+- [Tcpdump](https://danielmiessler.com/study/tcpdump/): A great guide to using
+  tcpdump to investigate network traffic in a vm running a relatively modern
+  version of linux.
 
 # MacOS
 
-* `cmd + shift + .` Reveals hidden files in a finder window. eg ~/.sdkman/
-* `cmd + .` Is a special key combo for the physical escape key on the iPad magic keyboard
-* `cmd + ctrl + space` Pops up the emoji keyboard on a mac
-* `defaults write -g ApplePressAndHoldEnabled -bool false` Disables key hold for accented characters (I hold a key to move a cursor in vim)
+- `cmd + shift + .` Reveals hidden files in a finder window. eg ~/.sdkman/
+- `cmd + .` Is a special key combo for the physical escape key on the iPad magic
+  keyboard
+- `cmd + ctrl + space` Pops up the emoji keyboard on a mac
+- `defaults write -g ApplePressAndHoldEnabled -bool false` Disables key hold for
+  accented characters (I hold a key to move a cursor in vim)
 
 # MongoDB
 
@@ -682,14 +759,20 @@ mongodb://[username:password@]host1[:port1][,...hostN[:portN]][/[database][?opti
 
 ## Links
 
-* [Connection strings](https://docs.mongodb.com/v3.6/reference/connection-string/)
-* [Blog post about Mongo 3.6 and dns seeding](https://www.mongodb.com/developer/article/srv-connection-strings/)
-* [Another blog post about service discovery](https://www.mongodb.com/blog/post/server-discovery-and-monitoring-next-generation-mongodb-drivers): This one is particularly good. Walks you through a connection lifecycle in pyMongo. (I’m assuming a recent java driver is similar) There’s a formal service discovery protocol it sounds like
-* [db.isMaster()](https://docs.mongodb.com/manual/reference/command/hello/): The query drivers send to the mongo host they’re configured with to learn about the topology of a mongo cluster
-* [Update arrays in a document](https://docs.mongodb.com/drivers/node/fundamentals/crud/write-operations/embedded-arrays/): Modify an array in a document using $ and $[] notation
-* [Design Patterns for MongoDB](https://towardsdatascience.com/design-patterns-for-mongodb-894767315905)
-* [Compact command concerns](https://www.mongodb.com/community/forums/t/compact-command-concerns/13696)
-* [Mongodb manual - compact](https://www.mongodb.com/docs/manual/reference/command/compact/#std-label-compact-cmd-replica-sets)
+- [Connection strings](https://docs.mongodb.com/v3.6/reference/connection-string/)
+- [Blog post about Mongo 3.6 and dns seeding](https://www.mongodb.com/developer/article/srv-connection-strings/)
+- [Another blog post about service discovery](https://www.mongodb.com/blog/post/server-discovery-and-monitoring-next-generation-mongodb-drivers):
+  This one is particularly good. Walks you through a connection lifecycle in
+  pyMongo. (I’m assuming a recent java driver is similar) There’s a formal
+  service discovery protocol it sounds like
+- [db.isMaster()](https://docs.mongodb.com/manual/reference/command/hello/): The
+  query drivers send to the mongo host they’re configured with to learn about
+  the topology of a mongo cluster
+- [Update arrays in a document](https://docs.mongodb.com/drivers/node/fundamentals/crud/write-operations/embedded-arrays/):
+  Modify an array in a document using $ and $[] notation
+- [Design Patterns for MongoDB](https://towardsdatascience.com/design-patterns-for-mongodb-894767315905)
+- [Compact command concerns](https://www.mongodb.com/community/forums/t/compact-command-concerns/13696)
+- [Mongodb manual - compact](https://www.mongodb.com/docs/manual/reference/command/compact/#std-label-compact-cmd-replica-sets)
 
 ```bash
 # Find all users in a db cluster regardless of db they're created under
@@ -715,15 +798,19 @@ Hosts/Net: 65534                 Class A, Private Internet
 
 ## Tools
 
-* [NetSpot](https://www.netspotapp.com/): Map out areas of strong vs weak wifi signal strength to help you decide where to put wireless access points. There's a free version!
+- [NetSpot](https://www.netspotapp.com/): Map out areas of strong vs weak wifi
+  signal strength to help you decide where to put wireless access points.
+  There's a free version!
 
 # Ngrok
 
-* [ngrok](https://ngrok.com/): A tool to create a public tunnel to a tcp service running on localhost
+- [ngrok](https://ngrok.com/): A tool to create a public tunnel to a tcp service
+  running on localhost
 
 # OpenSSL
 
-Cross posted a few ssh things here because I can never remember where in this doc I put stuff like this ...
+Cross posted a few ssh things here because I can never remember where in this
+doc I put stuff like this ...
 
 ```bash
 # Check a certificate
@@ -750,7 +837,7 @@ ssh-keygen -t ed25519 -C "your_email@example.com"
 
 # Postfix
 
-* [My random notes about sending email on the internet!](/2021/09/30/sending-email.html)
+- [My random notes about sending email on the internet!](/2021/09/30/sending-email.html)
 
 ## Various helpful commands
 
@@ -771,8 +858,7 @@ mailq
 _Email entering postfix queues_
 ![Inbound email](/assets/images/postfix_queues_1.png)
 
-_Email leaving postfix_
-![Outbound email](/assets/images/postfix_queues_2.png)
+_Email leaving postfix_ ![Outbound email](/assets/images/postfix_queues_2.png)
 
 ## Postfix log entry
 
@@ -785,40 +871,72 @@ _Email leaving postfix_
 #   d = message transmission time
 ```
 
-* [The postfix logfile entry](https://serverfault.com/questions/24121/understanding-a-postfix-log-file-entry): Postfix feature # 20051103 added the following (from the 2.3.13 release notes): Better insight into the nature of performance bottle necks, with detailed logging of delays in various stages of message delivery. Postfix logs additional delay information as "delays=a/b/c/d" where a=time before queue manager, including message transmission; b=time in queue manager; c=connection setup time including DNS, HELO and TLS; d=message transmission time.
+- [The postfix logfile entry](https://serverfault.com/questions/24121/understanding-a-postfix-log-file-entry):
+  Postfix feature # 20051103 added the following (from the 2.3.13 release
+  notes): Better insight into the nature of performance bottle necks, with
+  detailed logging of delays in various stages of message delivery. Postfix logs
+  additional delay information as "delays=a/b/c/d" where a=time before queue
+  manager, including message transmission; b=time in queue manager; c=connection
+  setup time including DNS, HELO and TLS; d=message transmission time.
 
 ## A few more links about postfix :)
 
-* [Postfix architecture (input handlers, queues, output handlers)](http://www.postfix.org/OVERVIEW.html): Fairly important for understanding how postfix works
-* [SPF records](https://postmarkapp.com/guides/spf): Qualifiers, mechanisms, oh my! This is a way to validate the FROM address of a message. That the sender (ip) is permitted to send email on behalf of the domain in from:. Works with dns
-* [Basic postfix config](http://www.postfix.org/BASIC_CONFIGURATION_README.html): Good high level guidance for setting up postfix for specific use cases
-* [Extend postfix smtpd input filtering with custom code](http://www.postfix.org/SMTPD_POLICY_README.html): We were looking for a way to show backpressure to clients based on health of active and deferred queues (Don’t accept new messages addressed to email service providers we are currently having delivery trouble with. eg A large number of delayed messages). This may be a way to do that
-* [On destination rate delays](http://postfix.1071664.n5.nabble.com/Rate-limiting-td75185.html): If you are relaying directly to email service providers, the rate means 1 per domain. If indirect on the other hand, domain == ‘smtp nexthop’. If you only have one of these – ie you’re sending messages to an internal smtp server that relays through another before external delivery – domain in this case is NOT the recipient address domain. It is the relay server. If you only have 1 of these, then email will go out 1 at a time at the defined period
+- [Postfix architecture (input handlers, queues, output handlers)](http://www.postfix.org/OVERVIEW.html):
+  Fairly important for understanding how postfix works
+- [SPF records](https://postmarkapp.com/guides/spf): Qualifiers, mechanisms, oh
+  my! This is a way to validate the FROM address of a message. That the sender
+  (ip) is permitted to send email on behalf of the domain in from:. Works with
+  dns
+- [Basic postfix config](http://www.postfix.org/BASIC_CONFIGURATION_README.html):
+  Good high level guidance for setting up postfix for specific use cases
+- [Extend postfix smtpd input filtering with custom code](http://www.postfix.org/SMTPD_POLICY_README.html):
+  We were looking for a way to show backpressure to clients based on health of
+  active and deferred queues (Don’t accept new messages addressed to email
+  service providers we are currently having delivery trouble with. eg A large
+  number of delayed messages). This may be a way to do that
+- [On destination rate delays](http://postfix.1071664.n5.nabble.com/Rate-limiting-td75185.html):
+  If you are relaying directly to email service providers, the rate means 1 per
+  domain. If indirect on the other hand, domain == ‘smtp nexthop’. If you only
+  have one of these – ie you’re sending messages to an internal smtp server that
+  relays through another before external delivery – domain in this case is NOT
+  the recipient address domain. It is the relay server. If you only have 1 of
+  these, then email will go out 1 at a time at the defined period
 
 Reverse DNS (ptr) records
 
-> Mail servers will cross-check your SMTP server’s advertised HELO hostname against the PTR record for the connecting IP address, and then check that the returned name has an address record matching the connecting IP address. If any of these checks fail, then your outgoing mail may be rejected or marked as spam.
+> Mail servers will cross-check your SMTP server’s advertised HELO hostname
+> against the PTR record for the connecting IP address, and then check that the
+> returned name has an address record matching the connecting IP address. If any
+> of these checks fail, then your outgoing mail may be rejected or marked as
+> spam.
 >
-> So, you need to set all three consistently: The server’s hostname and the name in the PTR record must match, and that name must resolve to the same IP address.
+> So, you need to set all three consistently: The server’s hostname and the name
+> in the PTR record must match, and that name must resolve to the same IP
+> address.
 >
-> Note that these do not have to be the same as the domain names for which you are sending mail, and it’s common that they are not.
+> Note that these do not have to be the same as the domain names for which you
+> are sending mail, and it’s common that they are not.
 >
-> [Reverse dns records (ptr)](https://serverfault.com/questions/815054/reverse-dns-setup-for-an-ip-with-multiple-domains): A discussion of how they’re used. The first comment is the most helpful (Included here for posterity :))
+> [Reverse dns records (ptr)](https://serverfault.com/questions/815054/reverse-dns-setup-for-an-ip-with-multiple-domains):
+> A discussion of how they’re used. The first comment is the most helpful
+> (Included here for posterity :))
 
 # Python
 
-* `python3 -m http.server 8000`: Runs an http server in the current dir
-* `python3 -m site`: Lists python's module load path
+- `python3 -m http.server 8000`: Runs an http server in the current dir
+- `python3 -m site`: Lists python's module load path
 
 # Resilience
 
-* [Timeouts, retries and backoff with jitter](/2021/10/06/backoff-retries-jitter.html)
+- [Timeouts, retries and backoff with jitter](/2021/10/06/backoff-retries-jitter.html)
 
 # Security
+
 ## Security, cryptography, whatever
 
-* Choosing good cryptographic constructs for specific circustances [Cryptographic Right Answers](https://latacora.micro.blog/2018/04/03/cryptographic-right-answers.html)
-* Generate a random secret on linux / mac:
+- Choosing good cryptographic constructs for specific circustances
+  [Cryptographic Right Answers](https://latacora.micro.blog/2018/04/03/cryptographic-right-answers.html)
+- Generate a random secret on linux / mac:
 
 ```shell
 Alpha numeric
@@ -850,7 +968,8 @@ Host *
     ControlPersist 600
 ```
 
-Create an ssh tunnel to allow access to an internal service where I do have a jump host and can connect to another machine that can see the internal service
+Create an ssh tunnel to allow access to an internal service where I do have a
+jump host and can connect to another machine that can see the internal service
 
 ```bash
 ssh -L 10000:[vm.internal:443] [jump.host]
@@ -884,9 +1003,9 @@ svn merge -c x ^/operations
 svn log -l 1
 ```
 
-* Convention at cog
-    * For a merge commit message, start with "Merged from <branch>"
-    * Add a re #<ticket number>
+- Convention at cog
+    - For a merge commit message, start with "Merged from <branch>"
+    - Add a re #<ticket number>
 
 # Tailwindcss
 
@@ -955,5 +1074,5 @@ yum clean all # this is probably all I need :)
 
 # NodeJS
 
-* npx serve - Runs a tiny webserver in the current directory. Very handy!
-* npm install -g npx - Installs npx assuming you have npm :)
+- npx serve - Runs a tiny webserver in the current directory. Very handy!
+- npm install -g npx - Installs npx assuming you have npm :)
